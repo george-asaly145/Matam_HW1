@@ -22,8 +22,8 @@ Tell us a bit about yourselves!
 	- Desirable grade in Matam:
 	- which TA's song you liked the most:
 
-	- Second student's name:
-	- Favorite singer:
-	- Favorite song:
-	- Desirable grade in Matam:
-	- which TA's song you liked the most: 
+	- Second student's name:Razi Farhat
+	- Favorite singer:Nancy Ajram
+	- Favorite song:boos el wawa
+	- Desirable grade in Matam:100
+	- which TA's song you liked the most:baraa 
