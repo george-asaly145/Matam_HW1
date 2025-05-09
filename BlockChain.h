@@ -20,6 +20,9 @@ typedef unsigned int (*updateFunction)(unsigned int);
  *
 */
 struct BlockChain {
+ BlockChain* nextBlock;
+ Transaction transaction;
+ string timeOfTransaction;
     // You may add any fields you believe are necessary
 };
 
