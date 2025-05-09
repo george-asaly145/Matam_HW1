@@ -1,18 +1,8 @@
 #include <iostream>
 #include "BlockChain.h"
+#include "Transaction.h"
 
-int main() {
 
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
-
-    for (int i = 1; i <= 5; i++) {
-
-        std::cout << "i = " << i << std::endl;
-    }
-
-    return 0;
-}
 
 int BlockChainGetSize(const BlockChain& blockChain){
     int counter = 0;
@@ -49,6 +39,10 @@ void BlockChainAppendTransaction(
         const string& receiver,
         const string& timestamp
 ) {
+  Transaction newTransaction = {value,sender,receiver};
+  BlockChain* newBlock = new BlockChain{blockChain.nextBlock,newTransaction,timestamp};
+
+  blockChain.nextBlock = newBlock;
 
   }
 
@@ -57,5 +51,15 @@ void BlockChainAppendTransaction(
         const Transaction& transaction,
         const string& timestamp
 ) {
+  BlockChain* newBlock = new BlockChain{blockChain.nextBlock,transaction,timestamp};
 
+  blockChain.nextBlock = newBlock;
   }
+
+
+BlockChain BlockChainLoad(ifstream& file) {
+while(!file.eof()) {
+  
+}
+
+}
