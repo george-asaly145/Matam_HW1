@@ -34,7 +34,20 @@ void TransactionDumpInfo(const Transaction& transaction, ofstream& file) {
 }
 
 string TransactionHashedMessage(const Transaction& transaction) {
-    return ::hash((int)transaction.value
-        ,transaction.sender,
-        transaction.receiver);
+    unsigned int value = transaction.value;
+    string sender = transaction.sender;
+    string receiver = transaction.receiver;
+
+    return ::hash((int)value,sender,receiver);
+}
+
+bool TransactionVerifyHashedMessage(const Transaction& transaction,string hashedMessage) {
+    unsigned int value = transaction.value;
+    string sender = transaction.sender;
+    string receiver = transaction.receiver;
+
+    string hashedMessageToCheck = ::hash((int)value,sender,receiver);
+    if (hashedMessageToCheck == hashedMessage)
+        return true; // the given hashed message is suitable to this transaction
+    return false;// the given hashed message is not suitable to this transaction
 }
