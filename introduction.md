@@ -16,11 +16,11 @@ To make things a bit more fun, each TA added a link to song/video we would like 
 
 Tell us a bit about yourselves! 
 
-	- First student's name:
-	- Favorite singer:
-	- Favorite song:
-	- Desirable grade in Matam:
-	- which TA's song you liked the most:
+	- First student's name:george asaly
+	- Favorite singer:cheif keef
+	- Favorite song:faneto
+	- Desirable grade in Matam:69
+	- which TA's song you liked the most:regev
 
 	- Second student's name:Razi Farhat
 	- Favorite singer:Nancy Ajram
