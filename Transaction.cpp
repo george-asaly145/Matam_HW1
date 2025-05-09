@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Transaction.h"
+using namespace std;
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 int main() {
@@ -19,7 +20,13 @@ int main() {
     return 0;
 }
 void TransactionDumpInfo(const Transaction& transaction, ofstream& file) {
-    
+    unsigned int value = transaction.value;
+    string sender = transaction.sender;
+    string receiver = transaction.receiver;
+
+    file << "Sender Name: " + sender << endl;
+    file << "Receiver Name: " + receiver << endl;
+    file << "Transaction Value: " + value << endl;
 }
 // TIP See CLion help at <a
 // href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>.
