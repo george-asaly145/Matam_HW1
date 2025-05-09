@@ -41,3 +41,21 @@ int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name){
   }
   return numOfReceivedCoins - numOfSendedCoins;
 }
+
+void BlockChainAppendTransaction(
+        BlockChain& blockChain,
+        unsigned int value,
+        const string& sender,
+        const string& receiver,
+        const string& timestamp
+) {
+
+  }
+
+void BlockChainAppendTransaction(
+        BlockChain& blockChain,
+        const Transaction& transaction,
+        const string& timestamp
+) {
+
+  }
