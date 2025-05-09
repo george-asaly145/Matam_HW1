@@ -23,3 +23,21 @@ int BlockChainGetSize(const BlockChain& blockChain){
     }
   return counter;
 }
+
+int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name){
+  int numOfSendedCoins = 0,numOfReceivedCoins = 0;
+  const BlockChain* pCurBlock = &blockChain;
+  while(pCurBlock != nullptr) {
+
+    if(pCurBlock->transaction.sender == name) {
+      numOfSendedCoins += pCurBlock->transaction.value;
+    }
+
+    if(pCurBlock->transaction.receiver == name) {
+      numOfReceivedCoins += pCurBlock->transaction.value;
+    }
+
+    pCurBlock = pCurBlock->nextBlock;
+  }
+  return numOfReceivedCoins - numOfSendedCoins;
+}
