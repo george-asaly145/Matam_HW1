@@ -15,11 +15,11 @@ int main() {
 }
 
 int BlockChainGetSize(const BlockChain& blockChain){
-    int counter = 1;
-    BlockChain* curBlock = blockChain.nextBlock;
-    while(curBlock != nullptr){
+    int counter = 0;
+    const BlockChain* pCurBlock = &blockChain;
+    while(pCurBlock != nullptr){
       counter++;
-      curBlock = curBlock->nextBlock;
+      pCurBlock = pCurBlock->nextBlock;
     }
   return counter;
 }
