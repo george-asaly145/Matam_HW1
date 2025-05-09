@@ -1,6 +1,9 @@
 #include <iostream>
 #include "Transaction.h"
+
 using namespace std;
+
+string hash(int key, const string& value1, const string& value2);
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 int main() {
@@ -19,6 +22,7 @@ int main() {
 
     return 0;
 }
+
 void TransactionDumpInfo(const Transaction& transaction, ofstream& file) {
     unsigned int value = transaction.value;
     string sender = transaction.sender;
@@ -28,7 +32,9 @@ void TransactionDumpInfo(const Transaction& transaction, ofstream& file) {
     file << "Receiver Name: " + receiver << endl;
     file << "Transaction Value: " + value << endl;
 }
-// TIP See CLion help at <a
-// href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>.
-//  Also, you can try interactive lessons for CLion by selecting
-//  'Help | Learn IDE Features' from the main menu.
+
+string TransactionHashedMessage(const Transaction& transaction) {
+    return ::hash((int)transaction.value
+        ,transaction.sender,
+        transaction.receiver);
+}
