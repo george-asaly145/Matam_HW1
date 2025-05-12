@@ -71,11 +71,14 @@ BlockChain BlockChainLoad(ifstream& file) {
 }
 void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   const BlockChain* currBlock = &blockChain;
-
+  int index = 1;
+  file << "BlockChain Info:" << endl;
   while(currBlock != nullptr) {
-    TransactionDumpInfo(currBlock->transaction,file);
+    file << index + "." << endl;
+      TransactionDumpInfo(currBlock->transaction,file);
     file << "Transaction Timestamp: " + currBlock->timeOfTransaction << endl;
     currBlock = currBlock->nextBlock;
+    index++;
   }
 }
 
