@@ -143,3 +143,12 @@ void BlockChainTransform(BlockChain& blockChain, updateFunction function) {
   }
 }
 
+void deleteBlockChain(BlockChain& blockChain) {
+  BlockChain* currBlock = &blockChain;
+  while(currBlock != nullptr) {
+    BlockChain* toDelete = currBlock;
+    currBlock = currBlock->nextBlock;
+    delete toDelete;
+  }
+}
+
