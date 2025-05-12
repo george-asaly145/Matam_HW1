@@ -96,5 +96,50 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
   return true;
 }
 
+void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
+  const BlockChain* currBlock = &blockChain;
 
+  while(currBlock != nullptr) {
+    if (currBlock->nextBlock != nullptr) {
+      file << TransactionHashedMessage(currBlock->transaction) << endl;
+    } else {
+      file << TransactionHashedMessage(currBlock->transaction);
+    }
+    currBlock = currBlock->nextBlock;
+  }
+}
+
+void BlockChainCompress(BlockChain& blockChain) {
+
+  BlockChain* currBlock = &blockChain;
+
+  string curSender,nextSender,curReceiver,nextReceiver;
+  while(currBlock->nextBlock != nullptr) {
+
+    curSender = currBlock->transaction.sender;
+    curReceiver = currBlock->transaction.receiver;
+
+    nextSender = currBlock->nextBlock->transaction.sender;
+    nextReceiver = currBlock->nextBlock->transaction.receiver;
+
+    if (curSender == nextSender && curReceiver == nextReceiver) {
+
+      currBlock->transaction.value += currBlock->nextBlock->transaction.value;
+
+      BlockChain* toDelete = currBlock->nextBlock;
+      currBlock->nextBlock = toDelete->nextBlock;
+      delete toDelete;
+    }
+    else {
+      currBlock = currBlock->nextBlock;
+    }
+  }
+}
+void BlockChainTransform(BlockChain& blockChain, updateFunction function) {
+  BlockChain* currBlock = &blockChain;
+  while(currBlock != nullptr) {
+    function(currBlock->transaction.value);
+    currBlock = currBlock->nextBlock;
+  }
+}
 
