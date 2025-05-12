@@ -1,9 +1,7 @@
 #include <iostream>
 #include "BlockChain.h"
 #include "Transaction.h"
-
-
-
+using namespace std;
 int BlockChainGetSize(const BlockChain& blockChain){
     int counter = 0;
     const BlockChain* pCurBlock = &blockChain;
@@ -34,32 +32,52 @@ int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name){
 
 void BlockChainAppendTransaction(
         BlockChain& blockChain,
+        const Transaction& transaction,
+        const string& timestamp
+) {
+
+  BlockChain* newBlock = new BlockChain{&blockChain,transaction,timestamp};
+  blockChain = *newBlock;
+}
+
+void BlockChainAppendTransaction(
+        BlockChain& blockChain,
         unsigned int value,
         const string& sender,
         const string& receiver,
         const string& timestamp
 ) {
-  Transaction newTransaction = {value,sender,receiver};
-  BlockChain* newBlock = new BlockChain{blockChain.nextBlock,newTransaction,timestamp};
+  Transaction newTransaction =  Transaction{value,sender,receiver};
 
-  blockChain.nextBlock = newBlock;
+  BlockChainAppendTransaction(blockChain,newTransaction,timestamp);
 
-  }
-
-void BlockChainAppendTransaction(
-        BlockChain& blockChain,
-        const Transaction& transaction,
-        const string& timestamp
-) {
-  BlockChain* newBlock = new BlockChain{blockChain.nextBlock,transaction,timestamp};
-
-  blockChain.nextBlock = newBlock;
   }
 
 
 BlockChain BlockChainLoad(ifstream& file) {
-while(!file.eof()) {
-  
-}
+    if (file.eof()) {
+        BlockChain* chain = nullptr;
+        return *chain;
+    }
 
+    Transaction currT;
+      string timeStamp;
+		file >> currT.sender >> currT.receiver >> currT.value >> timeStamp;
+
+    BlockChain headOfChain = BlockChainLoad(file);
+        BlockChainAppendTransaction(headOfChain,currT,timeStamp);
+    return headOfChain;
 }
+/*
+BlockChain BlockChainLoad(ifstream& file) {
+  BlockChain headOfChain={nullptr};
+  Transaction currT;
+  string timeStamp;
+
+  while (!file.eof()) {
+    file >> currT.sender >> currT.receiver >> currT.value >> timeStamp;
+    BlockChainAppendTransaction(headOfChain,currT,timeStamp);
+  }
+
+  return headOfChain;
+}*/
