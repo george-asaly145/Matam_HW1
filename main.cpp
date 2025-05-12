@@ -1,7 +1,7 @@
 #include <fstream>
 #include "Utilities.h"
 #include "BlockChain.h"
-#include <iostream>;
+#include <iostream>
 
 int main(int argc,char** argv) {
     if (argc != 3) {

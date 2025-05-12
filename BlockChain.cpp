@@ -86,7 +86,7 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
     string line;
   const BlockChain* currBlock = &blockChain;
 
-  while(!file.eof) {
+  while(!file.eof()) {
     getline(file,line);
     if(!TransactionVerifyHashedMessage(currBlock->transaction,line)) {
       return false;
