@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include "BlockChain.h"
 #include "Transaction.h"
@@ -68,16 +69,13 @@ BlockChain BlockChainLoad(ifstream& file) {
         BlockChainAppendTransaction(headOfChain,currT,timeStamp);
     return headOfChain;
 }
-/*
-BlockChain BlockChainLoad(ifstream& file) {
-  BlockChain headOfChain={nullptr};
-  Transaction currT;
-  string timeStamp;
+void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
+  const BlockChain* currBlock = &blockChain;
 
-  while (!file.eof()) {
-    file >> currT.sender >> currT.receiver >> currT.value >> timeStamp;
-    BlockChainAppendTransaction(headOfChain,currT,timeStamp);
+  while(currBlock != nullptr) {
+    TransactionDumpInfo(currBlock->transaction,file);
+    file << "Transaction Timestamp: " + currBlock->timeOfTransaction << endl;
+    currBlock = currBlock->nextBlock;
   }
+}
 
-  return headOfChain;
-}*/
