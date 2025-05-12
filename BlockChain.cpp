@@ -1,5 +1,4 @@
 
-#include <iostream>
 #include "BlockChain.h"
 #include "Transaction.h"
 using namespace std;
@@ -69,6 +68,7 @@ BlockChain BlockChainLoad(ifstream& file) {
         BlockChainAppendTransaction(headOfChain,currT,timeStamp);
     return headOfChain;
 }
+
 void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   const BlockChain* currBlock = &blockChain;
   int index = 1;

@@ -9,11 +9,11 @@ int main(int argc,char** argv) {
     return 0;
     }
 
-    string operation = argv[0];
-    std::ifstream sourceFile(argv[1]);
-    std::ofstream targetFile(argv[2]);
+    std::string operation = argv[1];
+    std::ifstream sourceFile(argv[2]);
+    std::ofstream targetFile(argv[3]);
     BlockChain head = BlockChainLoad(sourceFile);
-;
+
     if (operation == "format") {
         BlockChainDump(head,targetFile);
     }
@@ -25,7 +25,9 @@ int main(int argc,char** argv) {
         BlockChainDump(head,targetFile);
     }
     if (operation == "verify") {
-       if (BlockChainVerifyFile(head,sourceFile)) {
+        std::ifstream targetToVerifyFile(argv[3]);
+
+       if (BlockChainVerifyFile(head,targetToVerifyFile)) {
            std::cout << "Verification passed";
        } else {
            std::cout << "Verification failed";
