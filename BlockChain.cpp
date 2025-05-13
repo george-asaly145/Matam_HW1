@@ -4,7 +4,7 @@ using namespace std;
 int BlockChainGetSize(const BlockChain& blockChain){
     int counter = 0;
     const BlockChain* pCurBlock = &blockChain;
-    while(pCurBlock != nullptr){
+    while(pCurBlock->nextBlock != nullptr){
       counter++;
       pCurBlock = pCurBlock->nextBlock;
     }
@@ -14,7 +14,7 @@ int BlockChainGetSize(const BlockChain& blockChain){
 int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name){
   int numOfSendedCoins = 0,numOfReceivedCoins = 0;
   const BlockChain* pCurBlock = &blockChain;
-  while(pCurBlock != nullptr) {
+  while(pCurBlock->nextBlock != nullptr) {
 
     if(pCurBlock->transaction.sender == name) {
       numOfSendedCoins += pCurBlock->transaction.value;
@@ -58,7 +58,8 @@ void BlockChainAppendTransaction(
 
 BlockChain BlockChainLoad(ifstream& file) {
     if (file.eof()) {
-    return BlockChain{nullptr, Transaction{0,"" ,"" }, ""};
+    return BlockChain{nullptr,
+      Transaction{0,"" ,"" }, ""};
     }
 
     Transaction currT;
@@ -77,23 +78,28 @@ void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   const BlockChain* currBlock = &blockChain;
   int index = 1;
   file << "BlockChain Info:" << endl;
-  while(currBlock != nullptr) {
-    file << index + "." << endl;
-      TransactionDumpInfo(currBlock->transaction,file);
-    file << "Transaction Timestamp: " + currBlock->timeOfTransaction << endl;
+  while(currBlock->nextBlock != nullptr) {
+    file << index << "." << endl;
+    TransactionDumpInfo(currBlock->transaction,file);
+
+    file << "Transaction timestamp: " << currBlock->timeOfTransaction << endl;
     currBlock = currBlock->nextBlock;
     index++;
   }
 }
 
 bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
-    string line;
+  string line;
   const BlockChain* currBlock = &blockChain;
 
-  while(!file.eof()) {
-    getline(file,line);
-    if(!TransactionVerifyHashedMessage(currBlock->transaction,line)) {
+  while(currBlock->nextBlock != nullptr) {
+    if (file.eof()) {
       return false;
+    } else {
+      getline(file,line);
+      if(!TransactionVerifyHashedMessage(currBlock->transaction,line)) {
+        return false;
+      }
     }
     currBlock = currBlock->nextBlock;
   }
@@ -103,8 +109,8 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
 void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
   const BlockChain* currBlock = &blockChain;
 
-  while(currBlock != nullptr) {
-    if (currBlock->nextBlock != nullptr) {
+  while(currBlock->nextBlock != nullptr) {
+    if (currBlock->nextBlock->nextBlock != nullptr) {
       file << TransactionHashedMessage(currBlock->transaction) << endl;
     } else {
       file << TransactionHashedMessage(currBlock->transaction);
@@ -141,17 +147,16 @@ void BlockChainCompress(BlockChain& blockChain) {
 }
 void BlockChainTransform(BlockChain& blockChain, updateFunction function) {
   BlockChain* currBlock = &blockChain;
-  while(currBlock != nullptr) {
+  while(currBlock->nextBlock != nullptr) {
     function(currBlock->transaction.value);
     currBlock = currBlock->nextBlock;
   }
 }
 
 void deleteBlockChain(BlockChain& blockChain) {
-  BlockChain* currBlock = &blockChain;
-  while(currBlock != nullptr) {
-    BlockChain* toDelete = currBlock;
-    currBlock = currBlock->nextBlock;
+  while(blockChain.nextBlock != nullptr) {
+    BlockChain* toDelete = blockChain.nextBlock;
+    blockChain.nextBlock = blockChain.nextBlock->nextBlock;
     delete toDelete;
   }
 }
