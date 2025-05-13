@@ -35,9 +35,12 @@ void BlockChainAppendTransaction(
         const Transaction& transaction,
         const string& timestamp
 ) {
+  BlockChain* oldBlock = new BlockChain{blockChain.nextBlock,
+    blockChain.transaction, blockChain.timeOfTransaction};
 
-  BlockChain* newBlock = new BlockChain{&blockChain,transaction,timestamp};
-  blockChain = *newBlock;
+  blockChain.transaction = transaction;
+  blockChain.timeOfTransaction = timestamp;
+  blockChain.nextBlock = oldBlock;
 }
 
 void BlockChainAppendTransaction(
