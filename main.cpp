@@ -28,7 +28,7 @@ int main(int argc,char** argv) {
         std::ifstream targetToVerifyFile(argv[3]);
 
         if (BlockChainVerifyFile(head,targetToVerifyFile)) {
-            std::cout << "Verification passed";
+            std::cout << "Verification passed" ;
         } else {
             std::cout << "Verification failed";
         }
