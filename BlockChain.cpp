@@ -1,4 +1,3 @@
-
 #include "BlockChain.h"
 #include "Transaction.h"
 using namespace std;
@@ -154,4 +153,3 @@ void deleteBlockChain(BlockChain& blockChain) {
     delete toDelete;
   }
 }
-

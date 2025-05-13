@@ -4,9 +4,9 @@
 #include <iostream>
 
 int main(int argc,char** argv) {
-    if (argc != 3) {
-    getErrorMessage();
-    return 0;
+    if (argc != 4) {
+        getErrorMessage();
+        return 0;
     }
 
     std::string operation = argv[1];
@@ -27,11 +27,11 @@ int main(int argc,char** argv) {
     if (operation == "verify") {
         std::ifstream targetToVerifyFile(argv[3]);
 
-       if (BlockChainVerifyFile(head,targetToVerifyFile)) {
-           std::cout << "Verification passed";
-       } else {
-           std::cout << "Verification failed";
-       }
+        if (BlockChainVerifyFile(head,targetToVerifyFile)) {
+            std::cout << "Verification passed";
+        } else {
+            std::cout << "Verification failed";
+        }
     }
     deleteBlockChain(head);
     return 0;
