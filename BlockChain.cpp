@@ -58,8 +58,7 @@ void BlockChainAppendTransaction(
 
 BlockChain BlockChainLoad(ifstream& file) {
     if (file.eof()) {
-        BlockChain* chain = nullptr;
-        return *chain;
+    return BlockChain{nullptr, Transaction{0,"" ,"" }, ""};
     }
 
     Transaction currT;
@@ -70,6 +69,9 @@ BlockChain BlockChainLoad(ifstream& file) {
         BlockChainAppendTransaction(headOfChain,currT,timeStamp);
     return headOfChain;
 }
+
+
+
 
 void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   const BlockChain* currBlock = &blockChain;
