@@ -5,15 +5,14 @@
 
 int main(int argc,char** argv) {
     if (argc != 4) {
-        getErrorMessage();
-        return 0;
+        std::cout << getErrorMessage() << std::endl;
+        return 1;
     }
 
     std::string operation = argv[1];
     std::ifstream sourceFile(argv[2]);
     std::ofstream targetFile(argv[3]);
     BlockChain head = BlockChainLoad(sourceFile);
-
     if (operation == "format") {
         BlockChainDump(head,targetFile);
     }
