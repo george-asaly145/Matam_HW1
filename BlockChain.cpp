@@ -99,9 +99,9 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
     }
     currBlock = currBlock->nextBlock;
   }
-    if (!file.eof() || currBlock->nextBlock != nullptr) {
-      return false;
-    }
+
+if(getline(file,line) && currBlock->nextBlock != nullptr) return false;
+if(!getline(file,line) && currBlock->nextBlock == nullptr) return false;
   return true;
 }
 
