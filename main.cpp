@@ -10,10 +10,11 @@ int main(int argc,char** argv) {
     }
 
     std::string operation = argv[1];
- if (operation != "format" && operation != "hash" && operation != "verify" && operation != "compress") {
+    if (operation != "format" && operation != "hash" &&
+        operation != "verify" && operation != "compress") {
         std::cout << getErrorMessage() << std::endl;
         return 1;
-    }
+        }
 
     std::ifstream sourceFile(argv[2]);
     std::ofstream targetFile(argv[3]);
@@ -33,9 +34,9 @@ int main(int argc,char** argv) {
         std::ifstream targetToVerifyFile(argv[3]);
 
         if (BlockChainVerifyFile(head,targetToVerifyFile)) {
-            std::cout << "Verification passed" ;
+            std::cout << "Verification passed" << std::endl;
         } else {
-            std::cout << "Verification failed";
+            std::cout << "Verification failed" << std::endl;
         }
     }
     deleteBlockChain(head);

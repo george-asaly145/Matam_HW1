@@ -92,7 +92,7 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
   string line;
   const BlockChain* currBlock = &blockChain;
 
-  while(getline(file,line) && currBlock->nextBlock) {
+  while(getline(file,line) && currBlock->nextBlock != nullptr) {
 
     if(!TransactionVerifyHashedMessage(currBlock->transaction,line)) {
       return false;
@@ -100,8 +100,8 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
     currBlock = currBlock->nextBlock;
   }
 
-if(getline(file,line) && currBlock->nextBlock != nullptr) return false;
-if(!getline(file,line) && currBlock->nextBlock == nullptr) return false;
+      if(getline(file,line)) return false;
+      if(currBlock->nextBlock != nullptr) return false;
   return true;
 }
 
