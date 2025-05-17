@@ -42,6 +42,6 @@ int main(int argc,char** argv) {
             std::cout << "Verification failed" << std::endl;
         }
     }
-    DeleteBlockChain(head);
-    return 0;
+    deleteBlockChain(head);
+   return 0;
 }

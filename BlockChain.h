@@ -160,9 +160,4 @@ void BlockChainCompress(BlockChain& blockChain);
  * @param function a pointer to a transform function
 */
 void BlockChainTransform(BlockChain& blockChain, updateFunction function);
-/**
- * DeleteBlockChain - deletes the allocated memory for the BlockChain
- *
- * @param blockChain BlockChain to delete
-*/
-void DeleteBlockChain(BlockChain& blockChain);
+void deleteBlockChain(BlockChain& blockChain);
