@@ -17,16 +17,19 @@ int main(int argc,char** argv) {
         }
 
     std::ifstream sourceFile(argv[2]);
-    std::ofstream targetFile(argv[3]);
+
     BlockChain head = BlockChainLoad(sourceFile);
 
     if (operation == "format") {
+        std::ofstream targetFile(argv[3]);
         BlockChainDump(head,targetFile);
     }
     if (operation == "hash") {
+        std::ofstream targetFile(argv[3]);
         BlockChainDumpHashed(head,targetFile);
     }
     if (operation == "compress") {
+        std::ofstream targetFile(argv[3]);
         BlockChainCompress(head);
         BlockChainDump(head,targetFile);
     }

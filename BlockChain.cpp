@@ -93,21 +93,16 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
   string line;
   int size = BlockChainGetSize(blockChain);
 
-  if (size == 0) {
-    return !getline(file, line);
-  }
-
-  for (int i = 0; i < size - 1; i++) {
-    if (!getline(file, line)) {
-      return false;
-    }
-    if (!TransactionVerifyHashedMessage(currBlock->transaction, line)) {
-      return false;
+  while (file >> line) {
+    if (size < 0) return false;
+    if (TransactionVerifyHashedMessage(currBlock->transaction, line) == false) {
+        return false;
     }
     currBlock = currBlock->nextBlock;
-
+    size--;
   }
-  return true;
+
+  return (size == 0);
 }
 
 void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
